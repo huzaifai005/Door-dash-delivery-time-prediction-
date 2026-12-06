@@ -1,0 +1,14 @@
+# Pin exact versions once the code runs on your machine:
+#   pip freeze | grep -i -E "pandas|numpy|scikit-learn|xgboost|lightgbm|shap|lime|streamlit|joblib|matplotlib"
+# then replace each line below with name==version.
+pandas
+numpy
+scikit-learn
+xgboost
+lightgbm
+shap
+lime
+matplotlib
+joblib
+streamlit
+jupyter
