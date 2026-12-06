@@ -93,3 +93,71 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     out["order_protocol"] = df["order_protocol"]
     out["store_primary_category"] = df["store_primary_category"]
     return out[FEATURES]
+
+
+# ---------------- Categorical encoding (fit on TRAIN only) ----------------
+import json
+import os
+
+RARE_THRESHOLD = 500
+CAT_OTHER = "rare_other"
+CAT_UNKNOWN = "unknown_category"
+SPEC_PATH = "artifacts/category_spec.json"
+
+
+def _code_labels(series: pd.Series) -> pd.Series:
+    """Turn category codes such as 3.0 into the string '3'; keep missing as NaN."""
+    return series.map(lambda v: str(int(v)) if pd.notna(v) else np.nan)
+
+
+def fit_category_spec(X_train: pd.DataFrame, threshold: int = RARE_THRESHOLD) -> dict:
+    """Learn which category levels exist. Uses training data only."""
+    counts = X_train["store_primary_category"].value_counts()
+    return {
+        "threshold": threshold,
+        "store_primary_category": sorted(counts[counts >= threshold].index.tolist()),
+        "market_id": sorted(_code_labels(X_train["market_id"]).dropna().unique().tolist(), key=int),
+        "order_protocol": sorted(_code_labels(X_train["order_protocol"]).dropna().unique().tolist(), key=int),
+    }
+
+
+def _dummies(series, name, levels, extra):
+    """One-hot with a FIXED column set. Unseen values go to extra[0]; missing -> 'unknown'."""
+    s = series.where(series.isin(levels), extra[0])
+    s = s.where(series.notna(), CAT_UNKNOWN)
+    cat = pd.Categorical(s, categories=list(levels) + list(extra))
+    return pd.get_dummies(pd.Series(cat, index=series.index), prefix=name, dtype=float)
+
+
+def encode(X: pd.DataFrame, spec: dict) -> pd.DataFrame:
+    """Numeric features + one-hot columns. Same columns, same order, for any input."""
+    parts = [
+        X[NUMERIC_FEATURES],
+        _dummies(_code_labels(X["market_id"]), "market_id", spec["market_id"], [CAT_UNKNOWN]),
+        _dummies(_code_labels(X["order_protocol"]), "order_protocol", spec["order_protocol"], [CAT_UNKNOWN]),
+        _dummies(X["store_primary_category"], "store_primary_category",
+                 spec["store_primary_category"], [CAT_OTHER, CAT_UNKNOWN]),
+    ]
+    return pd.concat(parts, axis=1)
+
+
+def encoded_to_original(spec: dict) -> dict:
+    """Map every encoded column back to its original input feature (for LIME/SHAP/app)."""
+    mapping = {c: c for c in NUMERIC_FEATURES}
+    groups = [("market_id", [CAT_UNKNOWN]), ("order_protocol", [CAT_UNKNOWN]),
+              ("store_primary_category", [CAT_OTHER, CAT_UNKNOWN])]
+    for name, extra in groups:
+        for level in list(spec[name]) + extra:
+            mapping[f"{name}_{level}"] = name
+    return mapping
+
+
+def save_spec(spec: dict, path: str = SPEC_PATH) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(spec, f, indent=2)
+
+
+def load_spec(path: str = SPEC_PATH) -> dict:
+    with open(path) as f:
+        return json.load(f)
