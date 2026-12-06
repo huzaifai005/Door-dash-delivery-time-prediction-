@@ -3,6 +3,7 @@
 Every cleaning rule here must be justified in the report.
 Cutoffs marked TODO are team decisions made after EDA.
 """
+import numpy as np
 import pandas as pd
 
 RAW_PATH = "data/historical_data.csv"
@@ -43,3 +44,14 @@ def add_time_features(df: pd.DataFrame) -> pd.DataFrame:
 #   avg_item_price    = subtotal / total_items
 # Put them in a function so the Streamlit app can apply the same logic.
 # Fit imputers/encoders/scalers inside a sklearn Pipeline on TRAIN data only.
+
+
+def fix_invalid_values(df: pd.DataFrame) -> pd.DataFrame:
+    """Set logically impossible values to NaN (imputed later in the pipeline)."""
+    df = df.copy()
+    for c in ["total_onshift_dashers", "total_busy_dashers",
+              "total_outstanding_orders", "min_item_price"]:
+        df.loc[df[c] < 0, c] = np.nan
+    bad = df["min_item_price"] > df["max_item_price"]
+    df.loc[bad, ["min_item_price", "max_item_price"]] = np.nan
+    return df
