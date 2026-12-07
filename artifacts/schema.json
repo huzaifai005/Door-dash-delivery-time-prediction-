@@ -1,0 +1,131 @@
+{
+  "numeric_inputs": {
+    "total_items": {
+      "min": 1.0,
+      "p01": 1.0,
+      "p99": 12.0,
+      "max": 411.0
+    },
+    "num_distinct_items": {
+      "min": 1.0,
+      "p01": 1.0,
+      "p99": 8.0,
+      "max": 20.0
+    },
+    "subtotal_usd": {
+      "min": 0.0,
+      "p01": 5.27,
+      "p99": 94.7,
+      "max": 271.0
+    },
+    "min_item_price_usd": {
+      "min": 0.0,
+      "p01": 0.0,
+      "p99": 25.0,
+      "max": 147.0
+    },
+    "max_item_price_usd": {
+      "min": 0.0,
+      "p01": 2.59,
+      "p99": 30.785100000000384,
+      "max": 147.0
+    },
+    "total_onshift_dashers": {
+      "min": 0.0,
+      "p01": 0.0,
+      "p99": 136.0,
+      "max": 168.0
+    },
+    "total_busy_dashers": {
+      "min": 0.0,
+      "p01": 0.0,
+      "p99": 126.0,
+      "max": 154.0
+    },
+    "total_outstanding_orders": {
+      "min": 0.0,
+      "p01": 0.0,
+      "p99": 213.0,
+      "max": 285.0
+    },
+    "est_order_place_minutes": {
+      "min": 0.0,
+      "p01": 4.183333333333334,
+      "p99": 7.433333333333334,
+      "max": 45.25
+    },
+    "est_drive_minutes": {
+      "min": 0.0,
+      "p01": 1.8333333333333333,
+      "p99": 17.5,
+      "max": 34.8
+    }
+  },
+  "valid_hours": [
+    6,
+    23
+  ],
+  "day_of_week": {
+    "0": "Monday",
+    "1": "Tuesday",
+    "2": "Wednesday",
+    "3": "Thursday",
+    "4": "Friday",
+    "5": "Saturday",
+    "6": "Sunday"
+  },
+  "market_id": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "order_protocol": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "store_primary_category": [
+    "alcohol",
+    "american",
+    "asian",
+    "barbecue",
+    "breakfast",
+    "burger",
+    "burmese",
+    "cafe",
+    "catering",
+    "chinese",
+    "dessert",
+    "dim-sum",
+    "fast",
+    "greek",
+    "hawaiian",
+    "indian",
+    "italian",
+    "japanese",
+    "korean",
+    "mediterranean",
+    "mexican",
+    "middle-eastern",
+    "other",
+    "pasta",
+    "pizza",
+    "salad",
+    "sandwich",
+    "seafood",
+    "smoothie",
+    "steak",
+    "sushi",
+    "thai",
+    "vegetarian",
+    "vietnamese"
+  ],
+  "note": "Hours are US/Pacific. Data covers 2015-01-21 to 2015-02-18 only."
+}
