@@ -1,1 +1,25 @@
 experiment_id,model,preprocessing,params,cv_folds,cv_rmse_mean,cv_rmse_std,cv_mae_mean,cv_r2_mean,notes
+ridge_01,ridge,median impute + standardize,"{""alpha"": 0.01}",10,15.458,0.172,11.314,0.2666,BEST; full train
+ridge_02,ridge,median impute + standardize,"{""alpha"": 0.1}",10,15.458,0.172,11.314,0.2666,full train
+ridge_03,ridge,median impute + standardize,"{""alpha"": 1.0}",10,15.458,0.172,11.314,0.2666,full train
+ridge_04,ridge,median impute + standardize,"{""alpha"": 10.0}",10,15.458,0.172,11.313,0.2666,full train
+ridge_05,ridge,median impute + standardize,"{""alpha"": 100.0}",10,15.458,0.174,11.312,0.2666,full train
+ridge_06,ridge,median impute + standardize,"{""alpha"": 1000.0}",10,15.464,0.191,11.303,0.2659,full train
+ridge_07,ridge,median impute + standardize,"{""alpha"": 10000.0}",10,15.559,0.237,11.34,0.2569,full train
+ridge_08,ridge,median impute + standardize,"{""alpha"": 100000.0}",10,16.007,0.146,11.773,0.2138,full train
+lgbm_01,lgbm,median impute,"{""min_child_samples"": 20, ""n_estimators"": 300, ""num_leaves"": 15}",10,14.537,0.161,10.628,0.3515,full train
+lgbm_02,lgbm,median impute,"{""min_child_samples"": 20, ""n_estimators"": 300, ""num_leaves"": 31}",10,14.423,0.156,10.535,0.3616,full train
+lgbm_03,lgbm,median impute,"{""min_child_samples"": 20, ""n_estimators"": 300, ""num_leaves"": 63}",10,14.355,0.153,10.475,0.3677,full train
+lgbm_04,lgbm,median impute,"{""min_child_samples"": 20, ""n_estimators"": 800, ""num_leaves"": 15}",10,14.403,0.155,10.516,0.3634,full train
+lgbm_05,lgbm,median impute,"{""min_child_samples"": 20, ""n_estimators"": 800, ""num_leaves"": 31}",10,14.335,0.151,10.457,0.3694,full train
+lgbm_06,lgbm,median impute,"{""min_child_samples"": 20, ""n_estimators"": 800, ""num_leaves"": 63}",10,14.3,0.152,10.424,0.3725,BEST; full train
+lgbm_07,lgbm,median impute,"{""min_child_samples"": 100, ""n_estimators"": 300, ""num_leaves"": 15}",10,14.535,0.155,10.621,0.3517,full train
+lgbm_08,lgbm,median impute,"{""min_child_samples"": 100, ""n_estimators"": 300, ""num_leaves"": 31}",10,14.421,0.159,10.528,0.3618,full train
+lgbm_09,lgbm,median impute,"{""min_child_samples"": 100, ""n_estimators"": 300, ""num_leaves"": 63}",10,14.349,0.15,10.464,0.3682,full train
+lgbm_10,lgbm,median impute,"{""min_child_samples"": 100, ""n_estimators"": 800, ""num_leaves"": 15}",10,14.402,0.149,10.51,0.3635,full train
+lgbm_11,lgbm,median impute,"{""min_child_samples"": 100, ""n_estimators"": 800, ""num_leaves"": 31}",10,14.336,0.153,10.45,0.3693,full train
+lgbm_12,lgbm,median impute,"{""min_child_samples"": 100, ""n_estimators"": 800, ""num_leaves"": 63}",10,14.308,0.146,10.423,0.3718,full train
+rf_01,rf,median impute,"{""max_features"": 0.33, ""min_samples_leaf"": 20}",10,14.797,0.162,10.834,0.3282,full train
+rf_02,rf,median impute,"{""max_features"": 0.33, ""min_samples_leaf"": 50}",10,14.912,0.167,10.924,0.3177,full train
+rf_03,rf,median impute,"{""max_features"": 0.5, ""min_samples_leaf"": 20}",10,14.795,0.166,10.833,0.3283,BEST; full train
+rf_04,rf,median impute,"{""max_features"": 0.5, ""min_samples_leaf"": 50}",10,14.898,0.167,10.911,0.319,full train

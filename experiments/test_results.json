@@ -1,0 +1,26 @@
+{
+  "model": "lgbm",
+  "params": {
+    "min_child_samples": 20,
+    "n_estimators": 800,
+    "num_leaves": 63
+  },
+  "evaluated_on": "held-out test set",
+  "n_rows": 39460,
+  "scores": {
+    "rmse": 14.268,
+    "mae": 10.368,
+    "r2": 0.3704
+  },
+  "train_scores": {
+    "rmse": 12.696,
+    "mae": 9.362,
+    "r2": 0.5056
+  },
+  "mean_predictor_rmse": 17.983,
+  "cv_scores": {
+    "rmse": 14.3,
+    "mae": 10.424,
+    "r2": 0.3725
+  }
+}

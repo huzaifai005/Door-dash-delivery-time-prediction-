@@ -1,0 +1,13 @@
+{
+  "model": "lgbm",
+  "params": {
+    "min_child_samples": 20,
+    "n_estimators": 800,
+    "num_leaves": 63
+  },
+  "cv_folds": 10,
+  "cv_rmse_mean": 14.3,
+  "cv_rmse_std": 0.152,
+  "cv_mae_mean": 10.424,
+  "cv_r2_mean": 0.3725
+}

@@ -1,0 +1,12 @@
+{
+  "model": "rf",
+  "params": {
+    "max_features": 0.5,
+    "min_samples_leaf": 20
+  },
+  "cv_folds": 10,
+  "cv_rmse_mean": 14.795,
+  "cv_rmse_std": 0.166,
+  "cv_mae_mean": 10.833,
+  "cv_r2_mean": 0.3283
+}

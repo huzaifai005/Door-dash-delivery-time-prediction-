@@ -1,0 +1,11 @@
+{
+  "model": "ridge",
+  "params": {
+    "alpha": 0.01
+  },
+  "cv_folds": 10,
+  "cv_rmse_mean": 15.458,
+  "cv_rmse_std": 0.172,
+  "cv_mae_mean": 11.314,
+  "cv_r2_mean": 0.2666
+}
